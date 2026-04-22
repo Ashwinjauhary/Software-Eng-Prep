@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Software Engineering — 150 Guaranteed Exam Questions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Sans:wght@400;600&display=swap');
+
+  :root {
+    --red: #e63946;
+    --orange: #f4a261;
+    --yellow: #f9c74f;
+    --green: #2dc653;
+    --blue: #4361ee;
+    --dark: #0d0d0d;
+    --card: #1a1a2e;
+    --text: #eaeaea;
+    --muted: #888;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #e63946 0%, #4361ee 100%);
+    padding: 24px 16px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  header p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 4px;
+  }
+
+  .score-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .score-pill {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    background: #111;
+    border-bottom: 2px solid #222;
+    padding: 0 8px;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Baloo 2', cursive;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--yellow);
+    border-bottom-color: var(--yellow);
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .section { display: none; padding: 12px 12px 40px; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--yellow);
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: rgba(249,199,79,0.1);
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .q-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid #2a2a4a;
+    transition: border-color 0.2s;
+  }
+
+  .q-card:hover { border-color: #4361ee; }
+
+  .q-num {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f0f0f0;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .opt {
+    background: #111;
+    border: 1.5px solid #2a2a4a;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #bbb;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .opt:hover { border-color: var(--blue); color: #fff; }
+  .opt.correct { background: rgba(45,198,83,0.15); border-color: var(--green); color: var(--green); font-weight: 600; }
+  .opt.wrong { background: rgba(230,57,70,0.12); border-color: var(--red); color: var(--red); }
+
+  .show-btn {
+    background: none;
+    border: 1.5px solid #333;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .show-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .answer-tag {
+    display: none;
+    margin-top: 8px;
+    background: rgba(45,198,83,0.12);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .answer-tag.show { display: block; }
+
+  .cheatsheet {
+    background: #0d1b2a;
+    border: 1px solid #1d3557;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .cheat-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid #1a2a3a;
+    font-size: 12.5px;
+  }
+
+  .cheat-item:last-child { border-bottom: none; }
+
+  .cheat-icon {
+    font-size: 16px;
+    min-width: 22px;
+  }
+
+  .cheat-text { color: #cce; }
+  .cheat-text strong { color: var(--yellow); }
+
+  .progress-wrap {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #111;
+    border-top: 1px solid #222;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    z-index: 99;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: #222;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--yellow));
+    border-radius: 3px;
+    transition: width 0.4s;
+    width: 0%;
+  }
+
+  #correct-count { color: var(--green); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 SOFTWARE ENGINEERING — 150 QUESTIONS</h1>
+  <p>BCA Sem IV | BCA-4003 | 75 Marks | KPH Book — All Papers</p>
+  <div class="score-bar">
+    <span class="score-pill">✅ Options pe tap karo — answer dikhega</span>
+    <span class="score-pill">📖 100% KPH Book se</span>
+    <span class="score-pill">🎯 Guaranteed Exam Questions</span>
+  </div>
+</header>
+
+<div class="tabs" id="tabs">
+  <button class="tab-btn active" onclick="showTab(0)">📚 SDLC (T1)</button>
+  <button class="tab-btn" onclick="showTab(1)">📋 Requirements (T2)</button>
+  <button class="tab-btn" onclick="showTab(2)">🎨 Design/UML (T3)</button>
+  <button class="tab-btn" onclick="showTab(3)">🧪 Testing (T4)</button>
+  <button class="tab-btn" onclick="showTab(4)">🔧 Maintenance (T5)</button>
+  <button class="tab-btn" onclick="showTab(5)">📊 Project Mgmt (T6)</button>
+  <button class="tab-btn" onclick="showTab(6)">⚙️ Config Mgmt (T7)</button>
+  <button class="tab-btn" onclick="showTab(7)">⚡ CHEATSHEET</button>
+</div>
+
+<!-- TOPIC 1: SDLC -->
+<div class="section active" id="tab0">
+<div class="section-title">📚 TOPIC 1: SDLC MODELS & SOFTWARE BASICS (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">What is Software Engineering?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Engineering of Software</div>
+  <div class="opt" onclick="ans(this,'D')">B) A field related to Software development</div>
+  <div class="opt" onclick="ans(this,'D')">C) Process of designing, creating, maintaining Software</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the above ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">Which is NOT a SDLC model?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Waterfall</div>
+  <div class="opt" onclick="ans(this,'C')">B) Agile</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Linear ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Spiral</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">What is the FIRST phase of the Waterfall model?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Design</div>
+  <div class="opt" onclick="ans(this,'D')">B) Implementation</div>
+  <div class="opt" onclick="ans(this,'D')">C) Maintenance</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Requirements Analysis ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">Agile methodology focuses on?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Fixed requirements</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Flexibility and iterative development ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) No documentation</div>
+  <div class="opt" onclick="ans(this,'B')">D) Sequential process</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">Waterfall model is also known as the sequential model?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Spiral</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Waterfall ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Agile</div>
+  <div class="opt" onclick="ans(this,'B')">D) V-Model</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">Which SDLC model emphasizes risk analysis?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Agile model</div>
+  <div class="opt" onclick="ans(this,'C')">B) V-model</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Spiral model ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Waterfall model</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">In Waterfall model, each phase must be?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Completed before next phase begins ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Skipped if not necessary</div>
+  <div class="opt" onclick="ans(this,'A')">C) Repeated multiple times</div>
+  <div class="opt" onclick="ans(this,'A')">D) Started before previous phase ends</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">SDLC stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Software Design Life Cycle</div>
+  <div class="opt" onclick="ans(this,'C')">B) Software Developer Life Cycle</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Software Development Life Cycle ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) System Design Life Cycle</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">RAD stands for?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Rapid Application Development ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Rapid Incremental Development</div>
+  <div class="opt" onclick="ans(this,'A')">C) Relative Application Development</div>
+  <div class="opt" onclick="ans(this,'A')">D) Repeated Application Development</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">RAD model was proposed by?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Lucent Technologies</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) IBM ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Motorola</div>
+  <div class="opt" onclick="ans(this,'B')">D) Microsoft</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">RAD model is NOT suitable for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Waterfall model</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) RAD model (large projects) ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Build & fix model</div>
+  <div class="opt" onclick="ans(this,'B')">D) Prototyping model</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">Spiral model was originally proposed by?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Barry Boehm ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) IBM</div>
+  <div class="opt" onclick="ans(this,'A')">C) Royce</div>
+  <div class="opt" onclick="ans(this,'A')">D) Pressman</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">Spiral model has two dimensions — which are?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) diagonal, angular</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) radial, angular ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) radial, perpendicular</div>
+  <div class="opt" onclick="ans(this,'B')">D) diagonal, perpendicular</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">Spiral model is also known as?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) V-model</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Verification and Validation Model ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Waterfall model</div>
+  <div class="opt" onclick="ans(this,'B')">D) None of the above</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">XP stands for in Software engineering?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Extreme Programming ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Extended Programming</div>
+  <div class="opt" onclick="ans(this,'A')">C) Exclusive Programming</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">Which SDLC model is considered to have very poor planning?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Waterfall model</div>
+  <div class="opt" onclick="ans(this,'A')">B) Spiral model</div>
+  <div class="opt" onclick="ans(this,'A')">C) Agile mode</div>
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Build & Fix model ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">If requirements are frequently changing, which model is best?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Waterfall</div>
+  <div class="opt" onclick="ans(this,'A')">B) RAD model</div>
+  <div class="opt" onclick="ans(this,'A')">C) Spiral model</div>
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Iterative Enhancement model ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">Agile Software Development is based on?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Incremental Development</div>
+  <div class="opt" onclick="ans(this,'D')">B) Iterative Development</div>
+  <div class="opt" onclick="ans(this,'D')">C) Linear Development</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Both Incremental and Iterative Development ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">The cost of SE includes approximately? (development vs testing)</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) 60%,40%</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) 40% development, 60% testing ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) 80%,20%</div>
+  <div class="opt" onclick="ans(this,'B')">D) 60%,60%</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">Waterfall model is chosen if development team has less experience on similar projects?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) RAD</div>
+  <div class="opt" onclick="ans(this,'C')">B) Waterfall</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Reuse-oriented model ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Build & Fix</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">In Agile, which is NOT an agile method?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) XP</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) 4GT ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) AUP</div>
+  <div class="opt" onclick="ans(this,'B')">D) All of the mentioned</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">In Agile, "Faster delivery is possible with CBSE"?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) True ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) False</div>
+  <div class="opt" onclick="ans(this,'A')">C) Cannot say</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">Who proposed the Function Points?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Albrecht</div>
+  <div class="opt" onclick="ans(this,'C')">B) Jacobson</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Albrecht ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Booch</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">UML stands for?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Unified Modeling Language ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Universal Modeling Language</div>
+  <div class="opt" onclick="ans(this,'A')">C) Unified Modelling Logic</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">Software Engineering is a branch of which field?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Computer Science</div>
+  <div class="opt" onclick="ans(this,'D')">B) Software Engineering belongs to Computer science</div>
+  <div class="opt" onclick="ans(this,'D')">C) Science and Engineering</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Computer science belongs to Software engineering ✓</div>
+</div></div>
+</div>
+
+<!-- TOPIC 2: REQUIREMENTS -->
+<div class="section" id="tab1">
+<div class="section-title">📋 TOPIC 2: REQUIREMENTS ENGINEERING (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">What is a functional requirement?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Describes what the system should do ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) How system performs a function</div>
+  <div class="opt" onclick="ans(this,'A')">C) Describes Software's reliability</div>
+  <div class="opt" onclick="ans(this,'A')">D) None of the above</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">What is a non-functional requirement?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Describes what system should do</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Describes the constraints on the system ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Interactions with external systems</div>
+  <div class="opt" onclick="ans(this,'B')">D) Describes design of system</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">Which technique is used for gathering requirements?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Prototyping</div>
+  <div class="opt" onclick="ans(this,'D')">B) Interviews</div>
+  <div class="opt" onclick="ans(this,'D')">C) Surveys</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the above ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">SRS stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) System Requirements Specification</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Software Requirements Specification ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Software Responds Software</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">DFD stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Data Flowchart Diagram</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Data Flow Diagram ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Depict Flow Diagram</div>
+  <div class="opt" onclick="ans(this,'B')">D) Data Flow Depicts</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">Context diagram is also known as?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Level-0 DFD ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Level-1 DFD</div>
+  <div class="opt" onclick="ans(this,'A')">C) Level-2 DFD</div>
+  <div class="opt" onclick="ans(this,'A')">D) Level-3 DFD</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">How many levels of DFD are there?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) 2</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) 3 ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) 4</div>
+  <div class="opt" onclick="ans(this,'B')">D) 5</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">What is a "User Story" in Agile methodology?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) A short description of a feature from end user ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) A technical design document</div>
+  <div class="opt" onclick="ans(this,'A')">C) A test plan</div>
+  <div class="opt" onclick="ans(this,'A')">D) A bug report</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">Which document defines scope, objectives and participants in a project?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Project Charter ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Test Plan</div>
+  <div class="opt" onclick="ans(this,'A')">C) User Manual</div>
+  <div class="opt" onclick="ans(this,'A')">D) Design Document</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">Traceability is NOT considered in Requirement Analysis?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) True</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) False ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Depends on project</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">How many phases are there in Requirement Analysis?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Three</div>
+  <div class="opt" onclick="ans(this,'D')">B) Four</div>
+  <div class="opt" onclick="ans(this,'D')">C) Five</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Six ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">Software requirement is a good defined ______ in a software product?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Non functional requirement</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Functional Requirement ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Goals of Implementation</div>
+  <div class="opt" onclick="ans(this,'B')">D) Algorithm for software implementation</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">Which of these is NOT considered in Requirement Engineering?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Requirement Gathering</div>
+  <div class="opt" onclick="ans(this,'D')">B) Organizing requirements</div>
+  <div class="opt" onclick="ans(this,'D')">C) Negotiation and discussion</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Documentation ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">Requirement analysis is critical to success of development project?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) True ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) False</div>
+  <div class="opt" onclick="ans(this,'A')">C) Depends on project</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">Which of following is NOT a property of SRS? "Conformity to a standard is maintained"</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Verifiable</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Complete ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Correct</div>
+  <div class="opt" onclick="ans(this,'B')">D) Modifiable</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">FAST stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Functional Application Specification Technique</div>
+  <div class="opt" onclick="ans(this,'C')">B) Fast Application Specification Technique</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Facilitated Application Specification Technique ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Facilitated Application Specification Theory</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">What is the 4 dimensions of Non-Functional Requirements (NFRs)?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Usability, Reliability, Security, Flexibility</div>
+  <div class="opt" onclick="ans(this,'C')">B) Availability, Reliability, Maintainability, Security</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Availability, Reliability, Testability, Usability, Safety ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Availability, Safety, Reliability, Flexibility</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">Which is the first step of requirement elicitation?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Identifying Stakeholder ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Listing out Requirements</div>
+  <div class="opt" onclick="ans(this,'A')">C) Requirements Gathering</div>
+  <div class="opt" onclick="ans(this,'A')">D) Identifying Stakeholder</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">Which quality function deployment (QFD) type has Known, Unknown, Undreamed?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Known, Unknown, Undreamed ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) User, Developer</div>
+  <div class="opt" onclick="ans(this,'A')">C) Functional, Non-Functional</div>
+  <div class="opt" onclick="ans(this,'A')">D) Normal, Expected, Exciting</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">What kind of approach was introduced for elicitation at IBM in 1970s? (Use Cases by Jacobson)</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Use cases (by Booch)</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Object Modelling Technique (by Rumbaing) ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Fusion (by Coleman)</div>
+  <div class="opt" onclick="ans(this,'B')">D) Use Cases (by Jacobson)</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">SRS document should contain which of user system requirements?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) SRD</div>
+  <div class="opt" onclick="ans(this,'D')">B) SRS</div>
+  <div class="opt" onclick="ans(this,'D')">C) SDD</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) SRS ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">In Agile development, ASD has which three framework activities?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) analysis, design, coding</div>
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) requirements gathering, adaptive cycle planning, learning ✓</div>
+  <div class="opt" onclick="ans(this,'A')">C) speculation, collaboration, learning</div>
+  <div class="opt" onclick="ans(this,'A')">D) All of the mentioned</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">Validation is?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Ensures the product meets customer needs ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Ensures it is built correctly</div>
+  <div class="opt" onclick="ans(this,'A')">C) Debugging</div>
+  <div class="opt" onclick="ans(this,'A')">D) Verification</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">Verification is?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Ensures product meets customer needs</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Ensures the product is built correctly ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Debugging</div>
+  <div class="opt" onclick="ans(this,'B')">D) Testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">Which document outlines objectives, scope and success criteria of project?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Design Document</div>
+  <div class="opt" onclick="ans(this,'C')">B) User Manual</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Project Charter ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Test Plan</div>
+</div></div>
+</div>
+
+<!-- TOPIC 3: DESIGN & UML -->
+<div class="section" id="tab2">
+<div class="section-title">🎨 TOPIC 3: SOFTWARE DESIGN & UML (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">What is Software design?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Process of defining architecture, components, interfaces ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Writing code</div>
+  <div class="opt" onclick="ans(this,'A')">C) Process of programming</div>
+  <div class="opt" onclick="ans(this,'A')">D) Debugging</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">Which UML diagram shows the DYNAMIC behavior of a system?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Class diagram</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Sequence diagram ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Component diagram</div>
+  <div class="opt" onclick="ans(this,'B')">D) Deployment diagram</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">A class diagram shows?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Classes of a system and their relationships ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Flow of control</div>
+  <div class="opt" onclick="ans(this,'A')">C) Software testing</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">Which design principle promotes division of system into smaller manageable components?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Encapsulation</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Modularity ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Inheritance</div>
+  <div class="opt" onclick="ans(this,'B')">D) Abstraction</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">MVC stands for?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Model-View-Controller ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Model-View-Class</div>
+  <div class="opt" onclick="ans(this,'A')">C) Module-View-Controller</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">Which tool is used for structured designing?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Module Chart</div>
+  <div class="opt" onclick="ans(this,'C')">B) Program Chart</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Structure Chart ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">Cohesion defines the degree of?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Intra-dependability within elements of a module ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Inter-module dependency</div>
+  <div class="opt" onclick="ans(this,'A')">C) Number of functions</div>
+  <div class="opt" onclick="ans(this,'A')">D) Lines of code</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">Best type of module cohesion?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Functional Cohesion ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Temporal Cohesion</div>
+  <div class="opt" onclick="ans(this,'A')">C) Sequential Cohesion</div>
+  <div class="opt" onclick="ans(this,'A')">D) Logical Cohesion</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">Most desirable form of coupling is?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Data coupling ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Common coupling</div>
+  <div class="opt" onclick="ans(this,'A')">C) External coupling</div>
+  <div class="opt" onclick="ans(this,'A')">D) Content coupling</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">WORST type of coupling is?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Data coupling</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Content coupling ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Common coupling</div>
+  <div class="opt" onclick="ans(this,'B')">D) External coupling</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">Singleton design pattern ensures?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Multiple instances</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Class has only one instance ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Inheritance</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">In OOD, attributes and methods bundled together is called?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Classes</div>
+  <div class="opt" onclick="ans(this,'C')">B) Inheritance</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Encapsulation ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Object</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">Which coupling is also known as Global Coupling?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Content coupling</div>
+  <div class="opt" onclick="ans(this,'C')">B) Stamp coupling</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Common coupling ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Data coupling</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">Level-0 DFD is similar to?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Use case diagram</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Context diagram ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) System diagram</div>
+  <div class="opt" onclick="ans(this,'B')">D) None of the above</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">What is a use case diagram used for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) To represent functional requirements of a system ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) To design the database</div>
+  <div class="opt" onclick="ans(this,'A')">C) To write code</div>
+  <div class="opt" onclick="ans(this,'A')">D) To test software</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">Who is the father of Software Engineering?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Margaret Hamilton</div>
+  <div class="opt" onclick="ans(this,'C')">B) Alan Turing</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Watts S. Humphrey ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Boris Beizer</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">Reverse Engineering is?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Re-engineering ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Software re-engineering</div>
+  <div class="opt" onclick="ans(this,'A')">C) Science and engineering</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">CASE stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Control Aided Science and Engineering</div>
+  <div class="opt" onclick="ans(this,'D')">B) Cost-Aided System Experiments</div>
+  <div class="opt" onclick="ans(this,'D')">C) Controlled Aided System Engineering</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Computer-Aided Software Engineering ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">Which is an example of an IDE?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Notepad</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Visual Studio ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) MS Word</div>
+  <div class="opt" onclick="ans(this,'B')">D) Excel</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">IDE stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Internet Development Environment</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Integrated Development Environment ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Internet Debugging Environment</div>
+  <div class="opt" onclick="ans(this,'B')">D) Integrated Debugging Environment</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">Which design pattern is used to decouple an abstraction from its implementation?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Observer</div>
+  <div class="opt" onclick="ans(this,'A')">B) Bridge ✓</div>
+  <div class="opt" onclick="ans(this,'A')">C) Factory</div>
+  <div class="opt" onclick="ans(this,'A')">D) Singleton</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">Which provides a way to access the elements of an aggregate object without exposing its underlying representation?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Iterator</div>
+  <div class="opt" onclick="ans(this,'D')">B) Adapter</div>
+  <div class="opt" onclick="ans(this,'D')">C) Factory</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Iterator ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">Architecture of a database can be viewed as?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Two levels</div>
+  <div class="opt" onclick="ans(this,'C')">B) Four levels</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Three levels ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) One level</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">Functional dependencies are a generalization of?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Relative dependencies</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Key dependencies ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Database dependencies</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">TDD stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Test-driven Development ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Technology-Driven Development</div>
+  <div class="opt" onclick="ans(this,'A')">C) Test-Design Development</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+</div>
+
+<!-- TOPIC 4: TESTING -->
+<div class="section" id="tab3">
+<div class="section-title">🧪 TOPIC 4: SOFTWARE TESTING (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">White-box testing focuses on?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Black-box testing</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Internal structure of program ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Static testing</div>
+  <div class="opt" onclick="ans(this,'B')">D) Dynamic testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">Unit testing is performed during which phase?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) System testing</div>
+  <div class="opt" onclick="ans(this,'C')">B) Integration testing</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Implementation phase ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Requirements gathering</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">Beta testing is done by?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Alpha testing</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) End users ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) System testing</div>
+  <div class="opt" onclick="ans(this,'B')">D) Unit testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">Alpha testing is done at?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Developer's End ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) User's End</div>
+  <div class="opt" onclick="ans(this,'A')">C) Both</div>
+  <div class="opt" onclick="ans(this,'A')">D) Neither</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">A software bug is?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Error</div>
+  <div class="opt" onclick="ans(this,'D')">B) Fault</div>
+  <div class="opt" onclick="ans(this,'D')">C) Flaw</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of above ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">Software testers' primary task is to?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Find bugs ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Write code</div>
+  <div class="opt" onclick="ans(this,'A')">C) Design database</div>
+  <div class="opt" onclick="ans(this,'A')">D) Write documentation</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">What is a test plan?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Document describing scope, approach, resources, schedule of testing ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) A bug report</div>
+  <div class="opt" onclick="ans(this,'A')">C) A design document</div>
+  <div class="opt" onclick="ans(this,'A')">D) Schedule of testing activities</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">Unit testing + integration testing when combined is called?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Alpha testing ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) System testing</div>
+  <div class="opt" onclick="ans(this,'A')">C) Cannot say</div>
+  <div class="opt" onclick="ans(this,'A')">D) All of the above</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">Manual testing means testing without using automation tool or script?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) True ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) False</div>
+  <div class="opt" onclick="ans(this,'A')">C) Cannot say</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">Which type of testing is performed WITHOUT executing the program?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Static testing ✓</div>
+  <div class="opt" onclick="ans(this,'C')">A) Black-box testing</div>
+  <div class="opt" onclick="ans(this,'C')">B) White-box testing</div>
+  <div class="opt" onclick="ans(this,'C')">D) Dynamic testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">How many levels of software testing are there?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) 1</div>
+  <div class="opt" onclick="ans(this,'D')">B) 2</div>
+  <div class="opt" onclick="ans(this,'D')">C) 3</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) 4 ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">Top-down testing — highest-level modules tested first and progressively lower?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Top-down testing ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Bottom-up testing</div>
+  <div class="opt" onclick="ans(this,'A')">C) Both top down and bottom up</div>
+  <div class="opt" onclick="ans(this,'A')">D) Up-down integration</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">Regression testing is related to?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Maintenance testing ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Data flow testing</div>
+  <div class="opt" onclick="ans(this,'A')">C) Functional testing</div>
+  <div class="opt" onclick="ans(this,'A')">D) Development testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">What is pair programming?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Testing Software</div>
+  <div class="opt" onclick="ans(this,'C')">B) Code review</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Two programmers work together at one workstation ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Continuous integration</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">Automation testing also known as?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Test Design</div>
+  <div class="opt" onclick="ans(this,'C')">B) Test Process</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Test Automation ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Automation Testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">Which testing uses stubs?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Top-down integration ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Bottom-up integration</div>
+  <div class="opt" onclick="ans(this,'A')">C) Both</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">Which is a common Software vulnerability?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Cross-site scripting (XSS)</div>
+  <div class="opt" onclick="ans(this,'D')">B) Buffer overflow</div>
+  <div class="opt" onclick="ans(this,'D')">C) SQL injection</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the above ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">In Agile development, Automation testing also used to test the application from load, performance, and stress point of view?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) True ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) False</div>
+  <div class="opt" onclick="ans(this,'A')">C) Cannot say</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">Root Cause Analysis is a common technique to identify the root cause of a defect?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Debugging</div>
+  <div class="opt" onclick="ans(this,'A')">B) Root Cause Analysis ✓</div>
+  <div class="opt" onclick="ans(this,'A')">C) Root Cause Analysis</div>
+  <div class="opt" onclick="ans(this,'A')">D) Testing</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">Which tool used for tracking issues and bugs in Software projects?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Selenium</div>
+  <div class="opt" onclick="ans(this,'C')">B) Jenkins</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) JIRA ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Git</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">Which tool used for static code analysis?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) SonarQube ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) JIRA</div>
+  <div class="opt" onclick="ans(this,'A')">C) Selenium</div>
+  <div class="opt" onclick="ans(this,'A')">D) Jenkins</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">Which type of testing is concerned with how well computer system facilities learnings?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Usability ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Reliability</div>
+  <div class="opt" onclick="ans(this,'A')">C) Functionality</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">Penetration testing is used to detect and fix?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Security vulnerabilities ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Functionality issues</div>
+  <div class="opt" onclick="ans(this,'A')">C) Code review</div>
+  <div class="opt" onclick="ans(this,'A')">D) Static analysis</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">What does "DRY" stand for in Software development?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Don't Repeat Yourself ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Debug Really Well</div>
+  <div class="opt" onclick="ans(this,'A')">C) Develop Rapidly</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">One can choose Waterfall Model if the project development schedule is tight?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) True ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) False</div>
+  <div class="opt" onclick="ans(this,'A')">C) None</div>
+  <div class="opt" onclick="ans(this,'A')">D) Cannot say</div>
+</div></div>
+</div>
+
+<!-- TOPIC 5: MAINTENANCE & QUALITY -->
+<div class="section" id="tab4">
+<div class="section-title">🔧 TOPIC 5: SOFTWARE MAINTENANCE & QUALITY (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">Which is NOT a type of Software maintenance?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Corrective maintenance</div>
+  <div class="opt" onclick="ans(this,'D')">B) Adaptive maintenance</div>
+  <div class="opt" onclick="ans(this,'D')">C) Perfective maintenance</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Progressive maintenance ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">Corrective maintenance is?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Fixing defects found after software in use ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Adding new features</div>
+  <div class="opt" onclick="ans(this,'A')">C) Improving performance</div>
+  <div class="opt" onclick="ans(this,'A')">D) Adapting to new environment</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">Adaptive maintenance deals with?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Changing Software to keep it usable in changed environment ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Fix defects</div>
+  <div class="opt" onclick="ans(this,'A')">C) Add new features</div>
+  <div class="opt" onclick="ans(this,'A')">D) Improve performance</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">Preventive maintenance involves?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Fixing defects</div>
+  <div class="opt" onclick="ans(this,'C')">B) Adding new features</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Improving Software to prevent future problems ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Adapting to new environments</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">CMMI stands for?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Capability Maturity Model Integration ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Compuity Maturity Model Integration</div>
+  <div class="opt" onclick="ans(this,'A')">C) Capability Method Model Integration</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">Which level of CMMI represents a MANAGED process?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Level 1</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Level 2 ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Level 3</div>
+  <div class="opt" onclick="ans(this,'B')">D) Level 4</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">Which quality model is used to assess Software quality?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Waterfall</div>
+  <div class="opt" onclick="ans(this,'D')">B) Agile</div>
+  <div class="opt" onclick="ans(this,'D')">C) CMMI</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) ISO/IEC 25010 ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">Reliability in Software quality refers to?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Ease with which software can be understood</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Software performs required functions under stated conditions ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Speed</div>
+  <div class="opt" onclick="ans(this,'B')">D) Security</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">Usability in Software quality refers to?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Software's speed</div>
+  <div class="opt" onclick="ans(this,'C')">B) Software's reliability</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Ease with which users can learn and use the software ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">Which is NOT a software characteristic?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Software is flexible</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Software is manufactured ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Software does not wear out</div>
+  <div class="opt" onclick="ans(this,'B')">D) Software is always correct</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">SQA stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) SQI</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Software Quality Assurance ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) SQM</div>
+  <div class="opt" onclick="ans(this,'B')">D) SQA and SQM</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">COCOMO stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Constructive cost model</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Constructive Cost Model ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Comprehensive cost estimation model</div>
+  <div class="opt" onclick="ans(this,'B')">D) Complete cost estimation model</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">COCOMO-II was developed at?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) University of Texas</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) University of Southern California ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) MIT</div>
+  <div class="opt" onclick="ans(this,'B')">D) IIT Kanpur</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">SMI stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Software Mature Indicator</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Software Maturity Index ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Software Maturity Indicator</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">Which process is concerned with analyzing the costs of development?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Software Anticipation</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Software Investigation ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Software Requirement</div>
+  <div class="opt" onclick="ans(this,'B')">D) System analysis</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">What are legacy systems?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Old systems ✓</div>
+  <div class="opt" onclick="ans(this,'B')">A) New systems</div>
+  <div class="opt" onclick="ans(this,'B')">C) Under-developed systems</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">Effective testing will reduce cost?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Maintenance ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Design</div>
+  <div class="opt" onclick="ans(this,'A')">C) Coding</div>
+  <div class="opt" onclick="ans(this,'A')">D) Documentation</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">Taute maintenance model, fixes are done without detailed analysis of long term effects?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Quick-fix model ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Reuse-oriented model</div>
+  <div class="opt" onclick="ans(this,'A')">C) Taute maintenance model</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">Fault tolerance is?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Fault detection</div>
+  <div class="opt" onclick="ans(this,'D')">B) Fault avoidance</div>
+  <div class="opt" onclick="ans(this,'D')">C) All of the above</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the above ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">Reliability in a software system can be achieved using which of the following strategies?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Rapid application model</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Incremental enhancement model ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Inactive application model</div>
+  <div class="opt" onclick="ans(this,'B')">D) Rapid Application Enhancement model</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">Configuration management is what type of activity for software?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Evolution ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Validation</div>
+  <div class="opt" onclick="ans(this,'A')">C) Verification</div>
+  <div class="opt" onclick="ans(this,'A')">D) Design and Implementation</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">Which process is defined as generating analysis and designing documents?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Software re-engineering</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Reverse engineering ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Re-engineering</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">Cleanroom software development process operational analysis principles using box structure specs — which is NOT a box?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) referential transparency</div>
+  <div class="opt" onclick="ans(this,'C')">B) degenerative error correction</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) box structure specification ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) box structure specification</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">What is the primary goal of Software maintenance?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) To design Software ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) To produce high-quality Software</div>
+  <div class="opt" onclick="ans(this,'A')">C) To test Software</div>
+  <div class="opt" onclick="ans(this,'A')">D) To write as much code as possible</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">Which programming paradigm is based on objects and classes?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Object-oriented programming (OOP) ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Functional programming</div>
+  <div class="opt" onclick="ans(this,'A')">C) Procedural programming</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+</div>
+
+<!-- TOPIC 6: PROJECT MANAGEMENT -->
+<div class="section" id="tab5">
+<div class="section-title">📊 TOPIC 6: PROJECT MANAGEMENT & METRICS (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">What is the main objective of project management?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Completing project on time and within budget ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Debugging</div>
+  <div class="opt" onclick="ans(this,'A')">C) Writing code</div>
+  <div class="opt" onclick="ans(this,'A')">D) Documenting requirements</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">Gantt chart is used for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Writing code</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Scheduling project activities ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Debugging</div>
+  <div class="opt" onclick="ans(this,'B')">D) Designing software</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">LOC stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Lines of Communication</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Lines of Code ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Lines of Connection</div>
+  <div class="opt" onclick="ans(this,'B')">D) Lines of Calculation</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">Function Points are used to measure?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Software functionality ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Software defects</div>
+  <div class="opt" onclick="ans(this,'A')">C) Software size</div>
+  <div class="opt" onclick="ans(this,'A')">D) Software performance</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">Defect Density is calculated as?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Number of defects per function point</div>
+  <div class="opt" onclick="ans(this,'C')">B) Number of defects per module</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Number of defects per LOC ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">LOC metric measures the complexity of a Software module?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) LOC</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Cyclomatic Complexity ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Function Points</div>
+  <div class="opt" onclick="ans(this,'B')">D) Defect Density</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">What is risk management in project management?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Identifying, accessing, and prioritizing risks ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Writing test cases</div>
+  <div class="opt" onclick="ans(this,'A')">C) Debugging code</div>
+  <div class="opt" onclick="ans(this,'A')">D) Writing requirements</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">CLSS stands for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) conveyor line sorting system</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) conveyor line sorting specification ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) conveyor line sorting speed</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">Who proposed the Agile Manifesto?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Albrecht</div>
+  <div class="opt" onclick="ans(this,'C')">B) Jacobson</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Booch ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">What are the agile manifesto principles? (face-to-face communication)</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Customer satisfaction</div>
+  <div class="opt" onclick="ans(this,'D')">B) Face-to-face communication within development team</div>
+  <div class="opt" onclick="ans(this,'D')">C) Changes in requirements are welcome</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the mentioned ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">Scrum is defined as?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) project management that emphasizes incremental progress ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) project management that emphasizes decremental progress</div>
+  <div class="opt" onclick="ans(this,'A')">C) project management that emphasizes neutral progress</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">Project scheduling is activity that distributes estimated effort across planned development tasks?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Project scheduling ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Macroscopic schedule</div>
+  <div class="opt" onclick="ans(this,'A')">C) Detailed schedule</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">What is Software security?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Protection against unauthorized access and modification ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Writing secure code</div>
+  <div class="opt" onclick="ans(this,'A')">C) Testing for vulnerabilities</div>
+  <div class="opt" onclick="ans(this,'A')">D) All of above</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">Which is NOT a project management goal?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Keeping overall costs within budget</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Avoiding customer complaints ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Delivering to customer at agreed time</div>
+  <div class="opt" onclick="ans(this,'B')">D) Maintaining a happy team</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">Which of following is not a Software process quality attribute?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Visibility</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Timeliness ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Productivity</div>
+  <div class="opt" onclick="ans(this,'B')">D) Portability</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">RUP stands for?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Rational Unified Process ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Rational Unified Program</div>
+  <div class="opt" onclick="ans(this,'A')">C) Rational Unified Process, IBM</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">The RUP is normally described from three perspectives — dynamic, static & practice — what does static describe?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) It shows the process activities that are enacted ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) It suggests good practices to be used during process</div>
+  <div class="opt" onclick="ans(this,'A')">C) None</div>
+  <div class="opt" onclick="ans(this,'A')">D) All</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">What is Continuous integration?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Writing code continuously, all developer working copies to shared mainline several times a day ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Writing code separately</div>
+  <div class="opt" onclick="ans(this,'A')">C) Practice of merging all developer working copies</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">Which diagram is used to represent the static structure of a system?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Class diagram ✓</div>
+  <div class="opt" onclick="ans(this,'B')">A) Activity diagram</div>
+  <div class="opt" onclick="ans(this,'B')">C) Sequence diagram</div>
+  <div class="opt" onclick="ans(this,'B')">D) Use case diagram</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">Embedded software resides only in read only memory and is used to control products and systems for consumer and industrial markets?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Business</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Embedded ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) System</div>
+  <div class="opt" onclick="ans(this,'B')">D) Personal</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">Agile development team has no permanent leader?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) True ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) False</div>
+  <div class="opt" onclick="ans(this,'A')">C) Cannot say</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">What is Denormalization used for by designers?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) To tune performance of systems to support time-critical operations ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Redundant optimization</div>
+  <div class="opt" onclick="ans(this,'A')">C) Optimization</div>
+  <div class="opt" onclick="ans(this,'A')">D) Realization</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">GitHub is a platform for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Managing databases</div>
+  <div class="opt" onclick="ans(this,'C')">B) Writing documentation</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Version control and collaboration ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Drawing diagrams</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">What is the purpose of Software documentation?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) To write code</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) To describe the architecture and design of Software ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) To test Software</div>
+  <div class="opt" onclick="ans(this,'B')">D) To deploy Software</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">What is Software Engineering?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Complicated way to develop software</div>
+  <div class="opt" onclick="ans(this,'C')">B) Cost-effective way to develop software</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Systematic way to develop software ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Both B and C</div>
+</div></div>
+</div>
+
+<!-- TOPIC 7: CONFIGURATION MANAGEMENT -->
+<div class="section" id="tab6">
+<div class="section-title">⚙️ TOPIC 7: CONFIGURATION MANAGEMENT (25 Questions)</div>
+
+<div class="q-card"><span class="q-num">Q1</span>
+<div class="q-text">What is Configuration Management?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Managing changes to Software ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Testing Software</div>
+  <div class="opt" onclick="ans(this,'A')">C) Writing documentation</div>
+  <div class="opt" onclick="ans(this,'A')">D) Merging code</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q2</span>
+<div class="q-text">Git is a tool for?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Managing databases</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Version control and collaboration ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Drawing diagrams</div>
+  <div class="opt" onclick="ans(this,'B')">D) Writing documentation</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q3</span>
+<div class="q-text">Merging in version control refers to?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Combining changes from different branches ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Splitting project into parts</div>
+  <div class="opt" onclick="ans(this,'A')">C) Deleting old versions</div>
+  <div class="opt" onclick="ans(this,'A')">D) Creating separate line of development</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q4</span>
+<div class="q-text">Branching in version control refers to?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Creating a separate line of development ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Merging branches</div>
+  <div class="opt" onclick="ans(this,'A')">C) Deleting versions</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q5</span>
+<div class="q-text">Configuration item identification is essential for quality certification in?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) CMM</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) ISO 9000 ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) CMMI</div>
+  <div class="opt" onclick="ans(this,'B')">D) All</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q6</span>
+<div class="q-text">Which of the following is NOT a Software Configurations Management tool?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Tracking change proposals</div>
+  <div class="opt" onclick="ans(this,'C')">B) Storing versions of system components</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) None of the mentioned ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Racking releases to customers</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q7</span>
+<div class="q-text">Which tool is commonly used for version control?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) Photoshop</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Git ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Excel</div>
+  <div class="opt" onclick="ans(this,'B')">D) Microsoft Word</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q8</span>
+<div class="q-text">What combines procedures and tools to manage different versions of configurations?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Version Control ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Change control</div>
+  <div class="opt" onclick="ans(this,'A')">C) SCIs</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q9</span>
+<div class="q-text">What is a baseline in Software development?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) A fixed reference point in the Software development process ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) A test case</div>
+  <div class="opt" onclick="ans(this,'A')">C) A requirement</div>
+  <div class="opt" onclick="ans(this,'A')">D) A Software bug</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q10</span>
+<div class="q-text">Which includes Software configuration?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) A single software configuration management</div>
+  <div class="opt" onclick="ans(this,'D')">B) A whole organization configuration management</div>
+  <div class="opt" onclick="ans(this,'D')">C) A separate configurations management</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the mentioned ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q11</span>
+<div class="q-text">What is Software configuration management distributed among?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) All of the project members ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) All of the mentioned</div>
+  <div class="opt" onclick="ans(this,'A')">C) Project members</div>
+  <div class="opt" onclick="ans(this,'A')">D) Software configuration management team</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q12</span>
+<div class="q-text">What involves preparing software for external release and keeping track of system versions?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'C')">A) Configuration management</div>
+  <div class="opt" onclick="ans(this,'C')">B) Version management</div>
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) Release management ✓</div>
+  <div class="opt" onclick="ans(this,'C')">D) Branch management</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q13</span>
+<div class="q-text">Configuration management is NOT a Software process?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) True</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) False ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) Cannot say</div>
+  <div class="opt" onclick="ans(this,'B')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q14</span>
+<div class="q-text">Data Dictionary is?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'C')" data-ans="C">C) A list of names used by the system, arranged alphabetically ✓</div>
+  <div class="opt" onclick="ans(this,'C')">A) Assertion</div>
+  <div class="opt" onclick="ans(this,'C')">B) Name Dictionary</div>
+  <div class="opt" onclick="ans(this,'C')">D) System Dictionary</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q15</span>
+<div class="q-text">...involves modifying the system so that the fault does not cause failure?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Fault detection ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Damage assessment</div>
+  <div class="opt" onclick="ans(this,'A')">C) Fault recovery</div>
+  <div class="opt" onclick="ans(this,'A')">D) Fault repair</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q16</span>
+<div class="q-text">Configuration management requires rapid development and committed developers who are not?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Waterfall ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Agile mode</div>
+  <div class="opt" onclick="ans(this,'A')">C) RAD model</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q17</span>
+<div class="q-text">Which of following is NOT a phase of the software design life cycle?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Software design life cycle</div>
+  <div class="opt" onclick="ans(this,'D')">B) System development life cycle</div>
+  <div class="opt" onclick="ans(this,'D')">C) Software development life cycle</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Software maturity life cycle ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q18</span>
+<div class="q-text">SDLC consists of how many phases?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Software design (5) ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) System requirements (3)</div>
+  <div class="opt" onclick="ans(this,'A')">C) Software development (7)</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q19</span>
+<div class="q-text">What is a Software Configuration Item (SCI)?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'B')">A) A piece of code</div>
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Any item that needs to be managed as part of CM ✓</div>
+  <div class="opt" onclick="ans(this,'B')">C) A test case</div>
+  <div class="opt" onclick="ans(this,'B')">D) A design document</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q20</span>
+<div class="q-text">What does SDCL store all changes and info related to the project from development through maintenance in CASE tools?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Web Development tools</div>
+  <div class="opt" onclick="ans(this,'D')">B) Programming tools</div>
+  <div class="opt" onclick="ans(this,'D')">C) Project Management</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the above ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q21</span>
+<div class="q-text">An audit trail is?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Is used to make backup copies</div>
+  <div class="opt" onclick="ans(this,'D')">B) Is the recorded history of operations performed on a file</div>
+  <div class="opt" onclick="ans(this,'D')">C) Can be used to restore lost information</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) All of the these ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q22</span>
+<div class="q-text">What is Software security?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'A')" data-ans="A">A) Protection against unauthorized access and modification ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Writing secure code</div>
+  <div class="opt" onclick="ans(this,'A')">C) Testing for vulnerabilities</div>
+  <div class="opt" onclick="ans(this,'A')">D) All of above</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q23</span>
+<div class="q-text">Incorrect activity among the following for the configuration management of a software system is?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'D')">A) Change management</div>
+  <div class="opt" onclick="ans(this,'D')">B) Version management</div>
+  <div class="opt" onclick="ans(this,'D')">C) System management</div>
+  <div class="opt correct-opt" onclick="ans(this,'D')" data-ans="D">D) Internship management ✓</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q24</span>
+<div class="q-text">Software configuration management is process?</div>
+<div class="options">
+  <div class="opt correct-opt" onclick="ans(this,'B')" data-ans="B">B) Configuration management ✓</div>
+  <div class="opt" onclick="ans(this,'B')">A) Release management</div>
+  <div class="opt" onclick="ans(this,'B')">C) Version control</div>
+  <div class="opt" onclick="ans(this,'B')">D) Risk management</div>
+</div></div>
+
+<div class="q-card"><span class="q-num">Q25</span>
+<div class="q-text">GitHub allows users to host repositories. It was created by?</div>
+<div class="options">
+  <div class="opt" onclick="ans(this,'A')">A) Tom Preston-Werner ✓</div>
+  <div class="opt" onclick="ans(this,'A')">B) Linus Torvalds</div>
+  <div class="opt" onclick="ans(this,'A')">C) Bill Gates</div>
+  <div class="opt" onclick="ans(this,'A')">D) None</div>
+</div></div>
+</div>
+
+<!-- CHEATSHEET -->
+<div class="section" id="tab7">
+<div class="section-title">⚡ SUPER CHEATSHEET — EK BAAR ZAROOR PADHO!</div>
+<div class="cheatsheet">
+  <div class="cheat-item"><span class="cheat-icon">🔴</span><div class="cheat-text"><strong>Waterfall</strong> = Sequential model | First phase = <strong>Requirements Analysis</strong></div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔴</span><div class="cheat-text"><strong>Spiral model</strong> = Risk-driven | Proposed by <strong>Barry Boehm</strong></div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔴</span><div class="cheat-text"><strong>Agile</strong> = Iterative + Incremental | focuses on <strong>Flexibility</strong></div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔴</span><div class="cheat-text"><strong>RAD</strong> = Rapid Application Development | proposed by <strong>IBM</strong></div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔴</span><div class="cheat-text"><strong>XP</strong> = Extreme Programming | <strong>Agile method</strong></div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟠</span><div class="cheat-text"><strong>Functional req</strong> = WHAT system does | <strong>Non-functional</strong> = HOW/constraints</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟠</span><div class="cheat-text"><strong>SRS</strong> = Software Requirements Specification | <strong>DFD Level-0</strong> = Context Diagram</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟠</span><div class="cheat-text"><strong>Validation</strong> = meets customer needs | <strong>Verification</strong> = built correctly</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟡</span><div class="cheat-text"><strong>UML</strong> = Unified Modeling Language | <strong>Class diagram</strong> = static structure</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟡</span><div class="cheat-text"><strong>Sequence diagram</strong> = dynamic behavior | <strong>MVC</strong> = Model View Controller</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟡</span><div class="cheat-text"><strong>Cohesion</strong> = intra-module (HIGH is GOOD) | BEST = <strong>Functional Cohesion</strong></div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟡</span><div class="cheat-text"><strong>Coupling</strong> = inter-module (LOW is GOOD) | BEST = <strong>Data coupling</strong> | WORST = Content coupling</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟢</span><div class="cheat-text"><strong>White-box</strong> = internal structure | <strong>Black-box</strong> = external behavior</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟢</span><div class="cheat-text"><strong>Alpha testing</strong> = Developer's end | <strong>Beta testing</strong> = User's end</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🟢</span><div class="cheat-text"><strong>Unit testing</strong> = Implementation phase | <strong>4 levels</strong> of software testing</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔵</span><div class="cheat-text"><strong>Corrective</strong> = fix bugs | <strong>Adaptive</strong> = new environment | <strong>Perfective</strong> = improve | <strong>Preventive</strong> = prevent future bugs</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔵</span><div class="cheat-text"><strong>CMMI Level 2</strong> = Managed | <strong>Level 3</strong> = Defined | <strong>Level 5</strong> = Optimizing</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🔵</span><div class="cheat-text"><strong>ISO/IEC 25010</strong> = Software quality model | <strong>COCOMO</strong> = cost estimation</div></div>
+  <div class="cheat-item"><span class="cheat-icon">⚪</span><div class="cheat-text"><strong>LOC</strong> = Lines of Code | <strong>FP</strong> = Function Points (proposed by Albrecht)</div></div>
+  <div class="cheat-item"><span class="cheat-icon">⚪</span><div class="cheat-text"><strong>Git</strong> = version control | <strong>JIRA</strong> = bug tracking | <strong>SonarQube</strong> = static code analysis</div></div>
+  <div class="cheat-item"><span class="cheat-icon">⚪</span><div class="cheat-text"><strong>CASE</strong> = Computer-Aided Software Engineering | <strong>IDE</strong> = Visual Studio, IntelliJ</div></div>
+  <div class="cheat-item"><span class="cheat-icon">⭐</span><div class="cheat-text"><strong>Singleton</strong> = one instance | <strong>Factory</strong> = create objects | <strong>Bridge</strong> = decouple abstraction</div></div>
+  <div class="cheat-item"><span class="cheat-icon">⭐</span><div class="cheat-text"><strong>Encapsulation</strong> = data + methods bundled | <strong>OOP</strong> = objects & classes</div></div>
+  <div class="cheat-item"><span class="cheat-icon">⭐</span><div class="cheat-text"><strong>TDD</strong> = Test-Driven Development | <strong>Pair programming</strong> = 2 programmers one workstation</div></div>
+  <div class="cheat-item"><span class="cheat-icon">🏆</span><div class="cheat-text"><strong>Father of SE</strong> = Watts S. Humphrey | <strong>SDLC</strong> = Software Development Life Cycle</div></div>
+</div>
+</div>
+
+<div class="progress-wrap">
+  <span>Score: <span id="correct-count">0</span> correct</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="pbar"></div></div>
+  <span id="total-count">0/150</span>
+</div>
+
+<script>
+let answered = 0, correct = 0;
+const total = 150;
+
+function showTab(n) {
+  document.querySelectorAll('.section').forEach((s,i) => {
+    s.classList.toggle('active', i === n);
+  });
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === n);
+  });
+}
+
+function ans(el, correctLetter) {
+  const card = el.closest('.q-card');
+  if (card.dataset.done) return;
+  card.dataset.done = 'true';
+  answered++;
+
+  // find which letter this option is
+  const opts = card.querySelectorAll('.opt');
+  const letters = ['A','B','C','D'];
+  let chosen = letters[Array.from(opts).indexOf(el)];
+
+  // find correct opt
+  let correctOpt = null;
+  opts.forEach((o, i) => {
+    if (letters[i] === correctLetter) correctOpt = o;
+  });
+
+  if (chosen === correctLetter) {
+    el.classList.add('correct');
+    correct++;
+  } else {
+    el.classList.add('wrong');
+    if (correctOpt) correctOpt.classList.add('correct');
+  }
+
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('total-count').textContent = answered + '/' + total;
+  document.getElementById('pbar').style.width = Math.round((answered/total)*100) + '%';
+}
+</script>
+</body>
+</html>
